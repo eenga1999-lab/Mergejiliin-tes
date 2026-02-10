@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<title>Мэргэжлийн Тест</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#667eea,#764ba2);
+color:white;
+text-align:center;
+}
+
+.container{
+padding:20px;
+max-width:500px;
+margin:auto;
+}
+
+.card{
+background:white;
+color:black;
+border-radius:15px;
+padding:20px;
+margin-top:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+select,button{
+width:100%;
+padding:12px;
+border-radius:10px;
+margin-top:10px;
+border:none;
+}
+
+button{
+background:#667eea;
+color:white;
+font-size:16px;
+}
+
+.result{
+font-size:18px;
+margin-top:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Мэргэжлийн Тест</h1>
+<p>Доорх асуултуудыг сонгоод таны мэргэжлийн чиглэлийг олж мэдээрэй</p>
+
+<div class="card">
+
+<h3>1. Аль хичээлдээ илүү сайн бэ?</h3>
+<select id="q1">
+<option value="it">Компьютер / IT</option>
+<option value="eng">Математик</option>
+<option value="med">Биологи</option>
+<option value="eng">Физик</option>
+<option value="med">Хими</option>
+<option value="it">Англи хэл</option>
+<option value="eng">Нийгэм</option>
+<option value="it">Урлаг / Дизайн</option>
+<option value="eng">Газарзүй</option>
+<option value="med">Биеийн тамир</option>
+</select>
+
+<h3>2. Ямар төрлийн ажил сонирхолтой вэ?</h3>
+<select id="q2">
+<option value="it">Технологи</option>
+<option value="med">Хүмүүст туслах</option>
+<option value="eng">Бодлого бодох</option>
+<option value="it">Контент хийх</option>
+<option value="eng">Төлөвлөх</option>
+<option value="med">Асрамж</option>
+<option value="it">Startup</option>
+</select>
+
+<h3>3. Чи ямар төрлийн хүн бэ?</h3>
+<select id="q3">
+<option value="it">Бүтээлч</option>
+<option value="med">Анхааралтай</option>
+<option value="eng">Логиктой</option>
+<option value="it">Технологи сонирхдог</option>
+<option value="med">Эелдэг</option>
+<option value="eng">Анхааралтай нарийн</option>
+</select>
+
+<h3>4. Юу хийх дуртай вэ?</h3>
+<select id="q4">
+<option value="it">Программчлал / Тоглоом хөгжүүлэх</option>
+<option value="med">Хүмүүстэй ажиллах</option>
+<option value="eng">Тоо бодох</option>
+<option value="it">Видео засварлах</option>
+<option value="med">Хүүхэдтэй ажиллах</option>
+<option value="eng">Барилга / Төлөвлөлт</option>
+</select>
+
+<h3>5. Ирээдүйд юу хүсдэг вэ?</h3>
+<select id="q5">
+<option value="it">Startup / App хийх</option>
+<option value="med">Эмнэлэгт ажиллах</option>
+<option value="eng">Инженер / Барилгач</option>
+<option value="it">Фрилансер</option>
+<option value="med">Эмнэлэг / Клиник</option>
+<option value="eng">Архитектор / Төлөвлөлт</option>
+</select>
+
+<button onclick="test()">Үр дүн харах</button>
+
+<div class="result" id="res"></div>
+
+</div>
+
+</div>
+
+<script>
+
+function test(){
+
+let it=0, med=0, eng=0;
+
+["q1","q2","q3","q4","q5"].forEach(id=>{
+let v=document.getElementById(id).value;
+if(v=="it") it++;
+if(v=="med") med++;
+if(v=="eng") eng++;
+});
+
+let r="";
+
+if(it>med && it>eng){
+r="💻 IT чиглэл<br>Программист / Тоглоом хөгжүүлэгч / Кибер аюулгүй байдал / Дизайнер";
+}
+else if(med>it && med>eng){
+r="🧬 Эмнэлгийн чиглэл<br>Эмч / Сувилагч / Эм зүйч / Сэтгэл зүйч";
+}
+else{
+r="📐 Инженерийн чиглэл<br>Инженер / Архитектор / Нягтлан бодогч / Барилгын инженер";
+}
+
+document.getElementById("res").innerHTML=
+"🎯 Танд тохирох чиглэл:<br><b>"+r+"</b>";
+
+}
+
+</script>
+
+</body>
+</html>
